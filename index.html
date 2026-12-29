@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENOM STORE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية الشبكة الهندسية المتوهجة */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(230, 0, 0, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(230, 0, 0, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -3;
+        }
+
+        /* إضاءة حمراء عميقة في الخلفية */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 0, 0, 0.22) 0%, rgba(5, 5, 5, 0) 70%);
+            z-index: -2;
+            pointer-events: none;
+            animation: pulseGlow 6s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        /* كانفاس الجزيئات المتحركة */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* الهيدر العلوي بتأثير زجاجي */
+        header {
+            background-color: rgba(12, 12, 12, 0.75);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(230, 0, 0, 0.3);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .logo span {
+            color: #e60000;
+            text-shadow: 0 0 15px rgba(230, 0, 0, 0.8);
+        }
+
+        /* قسم الباقات */
+        .packages-section {
+            flex: 1;
+            padding: 60px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .section-title span {
+            color: #e60000;
+            text-shadow: 0 0 15px rgba(230, 0, 0, 0.6);
+        }
+
+        /* بطاقة المنتج بتصميم زجاجي محسن */
+        .product-card {
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 0, 0, 0.6);
+            border-radius: 16px;
+            padding: 25px;
+            width: 350px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(230, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff1a1a;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 40px rgba(230, 0, 0, 0.45);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .product-card p {
+            color: #bbbbbb;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #ff1a1a;
+            font-size: 1.9rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(230, 0, 0, 0.5);
+        }
+
+        .buy-btn {
+            background: linear-gradient(45deg, #b30000, #ff1a1a);
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(230, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 25px rgba(255, 26, 26, 0.7);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            background-color: rgba(10, 10, 10, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- طبقات الخلفية -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <header>
+        <div class="logo">VENOM <span>STORE</span></div>
+    </header>
+
+    <section class="packages-section">
+        <h2 class="section-title">الباقات <span>المتوفرة</span></h2>
+
+        <div class="product-card">
+            <img src="venom-cheat.png" alt="Venom cheat">
+            <h3>Venom cheat</h3>
+            <p>نسخة كاملة ومميزة بأفضل أداء وحماية.</p>
+            <div class="price">$5.00</div>
+            <button class="buy-btn" onclick="orderDiscord()">Add to Buy</button>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 VENOM STORE. جميع الحقوق محفوظة.
+    </footer>
+
+    <script>
+        // دالة فتح رابط الديسكورد
+        function orderDiscord() {
+            window.open("https://discord.gg/SxSf85EQhT", "_blank");
+        }
+
+        // كود تحريك الجزيئات في الخلفية
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        const numberOfParticles = 55;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = (Math.random() * 1) - 0.5;
+                this.speedY = (Math.random() * 1) - 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(230, 0, 0, 0.7)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                
+                // رسم خطوط ربط خفيفة بين الجزيئات القريبة
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 110) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(230, 0, 0, ${0.15 - distance/750})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+
+</body>
+</html>
